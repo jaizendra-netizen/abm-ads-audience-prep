@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abm-ads-audience-prep"
+version = "1.0.0"
+description = "Clean a target-account list for an ads audience: normalise domains, drop duplicates, apply exclusion lists and find warm accounts."
+readme = "README.md"
+authors = [{ name = "Jainendra Ojha" }]
+requires-python = ">=3.8"
+license = {text = "MIT"}
+
+[project.scripts]
+ads-audience-prep = "ads_audience_prep.__main__:main"
+
+[project.urls]
+Homepage = "https://www.onegtmlab.dev/services/paid-media"
+Source = "https://github.com/jaizendra-netizen/abm-ads-audience-prep"
+
+[tool.setuptools]
+packages = ["ads_audience_prep"]
