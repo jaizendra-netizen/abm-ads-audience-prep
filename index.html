@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>abm-ads-audience-prep | OneGTMLab</title>
+<meta name="description" content="Python CLI that cleans a target-account list for an ads audience (domains, duplicates, customer, competitor and open-deal exclusions) and finds warm accounts in an account-level engagement export.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
+</head><body>
+<main>
+<h1 dir="auto">abm-ads-audience-prep</h1>
+<p dir="auto">Account-based ads only work if the audience really is the accounts you meant: no duplicates, no customers, no competitors, no<br>
+company that already has an open deal. This Python CLI does the list work before you upload a company list to an ads platform,<br>
+and reads the account-level results back afterwards. Python 3.8+, standard library only.</p>
+<p dir="auto"><strong><code class="notranslate">prep</code></strong> reads your target-account CSV, normalises each company to a domain (<code class="notranslate">https://www.Acme.com/about</code>, <code class="notranslate">jane@acme.com</code> and<br>
+<code class="notranslate">ACME.COM</code> all become <code class="notranslate">acme.com</code>), drops duplicates (matching on domain, then on company name with legal suffixes such as Inc or<br>
+Ltd ignored), applies as many exclusion files as you give it (customers, competitors, open deals...), and writes a clean audience<br>
+CSV. It prints how many accounts each exclusion file removed so the numbers can be checked.</p>
+<p dir="auto"><strong><code class="notranslate">engaged</code></strong> joins an account-level engagement export (company plus <code class="notranslate">impressions</code> and <code class="notranslate">clicks</code> columns) to the target list and<br>
+prints three things: the <strong>warm target accounts</strong> to hand to sales or outreach (ranked by clicks), the companies in the report<br>
+that are <strong>not on your target list</strong> (spend that went outside the list), and the <strong>target accounts with no row</strong> in the report<br>
+(never reached).</p>
+<p dir="auto">How this fits a paid media program that starts from the account list, keeps customers and open deals out and passes engaged<br>
+accounts to sales: <a href="https://www.onegtmlab.dev/services/paid-media">paid media for B2B teams</a>.</p>
+<h2 dir="auto">Use</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">python -m ads_audience_prep prep accounts.csv \
+  --exclude customers.csv --exclude competitors.csv --exclude open_deals.csv \
+  --out audience.csv --min-size 300
+python -m ads_audience_prep engaged audience.csv engagement_export.csv --min-clicks 1 --out warm.csv</pre></div>
+<p dir="auto">Column names are detected from common headers (<code class="notranslate">company</code>, <code class="notranslate">company_name</code>, <code class="notranslate">account</code>, <code class="notranslate">name</code>; <code class="notranslate">domain</code>, <code class="notranslate">website</code>, <code class="notranslate">url</code>,<br>
+<code class="notranslate">email_domain</code>; <code class="notranslate">linkedin_company_url</code>). Use <code class="notranslate">--name-col</code>, <code class="notranslate">--domain-col</code> and <code class="notranslate">--linkedin-col</code> to point at yours. The output<br>
+columns are <code class="notranslate">company_name, website, linkedin_company_url</code>: map them to the template of the platform you upload to, and read its<br>
+current matching and minimum-size rules, which this tool does not know. <code class="notranslate">--min-size</code> is yours to set; there is no built-in<br>
+number. Exit codes: 0 ok, 1 audience below <code class="notranslate">--min-size</code>, 2 bad input.</p>
+<p dir="auto">Matching is deliberately simple and conservative: a company name that is only similar is not treated as the same company. Review<br>
+the exclusion counts and a sample of the output; a list that matters deserves a human look before spend.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">python -m unittest discover -s tests -v</pre></div>
+<p dir="auto">MIT licensed.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/abm-ads-audience-prep">github.com/jaizendra-netizen/abm-ads-audience-prep</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
+</body></html>

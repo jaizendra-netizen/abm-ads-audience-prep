@@ -1,0 +1,10 @@
+{
+  "name": "abm-ads-audience-prep",
+  "description": "Python CLI that cleans a target-account list for an ads audience (domains, duplicates, customer, competitor and open-deal exclusions) and finds warm accounts in an account-level engagement export.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
